@@ -4,7 +4,7 @@ This project is a FastAPI server with a static HTML/CSS/JavaScript frontend. The
 
 ## Vercel
 
-1. Import the GitHub repository, or deploy the extracted **full project** directory with the Vercel CLI. The project root must contain `app/main.py`, `requirements.txt`, and `vercel.json`.
+1. Import the GitHub repository, or deploy the extracted **full project** directory with the Vercel CLI. The project root must contain `app/main.py`, `pyproject.toml`, `.python-version`, and `vercel.json`.
 2. Add these environment variables in the Vercel project settings for Production and Preview:
    - `APP_SECRET_KEY`: a unique random value of at least 32 characters. Keep it in Vercel settings; never commit it.
    - `COOKIE_SECURE`: `1`.
@@ -12,7 +12,7 @@ This project is a FastAPI server with a static HTML/CSS/JavaScript frontend. The
    - `CLIP_MODEL_ID` and `TEXT_MODEL_ID` are optional; the defaults are the real pretrained models.
 3. Redeploy after adding variables. The first real match downloads model weights and may take a long time or exceed the function's memory/duration limits.
 
-Vercel recognizes a FastAPI app at `app/main.py`. `vercel.json` raises the function duration to 300 seconds and excludes tests/docs from its bundle. The requirements install PyTorch from its official CPU wheel index; the default CUDA-enabled Linux wheel was the cause of the 5.5 GB bundle reported in the attached Vercel log. The Python bundle has a 500 MB standard limit. If the CPU-only bundle still exceeds that, Vercel documents Large Functions up to 5 GB in beta; enable that only if the new bundle is under the beta limit.
+Vercel recognizes a FastAPI app at `app/main.py` and prefers `pyproject.toml` when it is present. The project routes only the `torch` package to PyTorch's official CPU index, which avoids both CUDA-sized wheels and the cross-index resolver failure from the previous deployment. The remaining packages come from PyPI. `vercel.json` raises the function duration to 300 seconds and excludes tests/docs from its bundle. The Python bundle has a 500 MB standard limit. If the CPU-only bundle still exceeds that, Vercel documents Large Functions up to 5 GB in beta; enable that only if the new bundle is under the beta limit.
 
 `APP_STORAGE_DIR=/tmp/...` avoids writing into the read-only deployment package, but `/tmp` is temporary and local SQLite/uploads are not durable or shared between function instances. This is only suitable for a short demo. For persistent use, move the database and uploaded images to durable external services. The app accepts 5 MB images, while Vercel's default Function request-body limit is 4.5 MB; larger uploads need Vercel's supported larger-payload option or direct object-storage uploads.
 
