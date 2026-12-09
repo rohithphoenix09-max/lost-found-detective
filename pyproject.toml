@@ -1,0 +1,25 @@
+[project]
+name = "lost-found-detective"
+version = "0.1.0"
+description = "Privacy-aware AI matching for lost and found reports"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi>=0.115,<1",
+    "python-multipart>=0.0.9,<1",
+    "python-dotenv>=1,<2",
+    "pillow>=10,<13",
+    "torch==2.14.0+cpu",
+    "transformers>=4.45,<6",
+    "sentence-transformers>=3.0,<6",
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+[tool.uv]
+package = false
