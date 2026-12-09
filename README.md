@@ -16,10 +16,12 @@ An AI-assisted lost-and-found prototype built with FastAPI, SQLite, and a respon
 
 ## Requirements
 
-- Python 3.10 or newer.
+- Python 3.11 or newer (the deployment CPU-only PyTorch wheel requires it).
 - Internet for installing packages and the first download of model weights. Later inference runs locally.
 - About 1–2 GB free disk for the Python dependencies and model weights.
 - CPU is supported. This prototype configures both models to use CPU.
+
+For Vercel/Netlify deployment settings and the important backend storage limits, see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Run locally (Windows PowerShell)
 
@@ -28,7 +30,7 @@ cd D:\lost-found-detective
 python -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
+python -m pip install -r requirements-dev.txt
 Copy-Item .env.example .env
 $appSecret = (.venv\Scripts\python.exe -c "import secrets; print(secrets.token_hex(32))")
 (Get-Content .env) -replace '^APP_SECRET_KEY=.*', "APP_SECRET_KEY=$appSecret" | Set-Content .env
