@@ -33,10 +33,12 @@ from .agents.notification_agent import notify_match, notify_recovery
 from .agents.telemetry import record_agent_run, record_audit
 from .agents.verification_agent import digest, verify
 
-APP_STORAGE_DIR = Path(os.getenv("APP_STORAGE_DIR") or ROOT).expanduser()
+APP_STORAGE_DIR = Path(
+    os.getenv("APP_STORAGE_DIR") or "/tmp/lost-found-detective"
+).expanduser()
 DB_DIR, UPLOAD_DIR, FRONTEND_DIR = APP_STORAGE_DIR / "data", APP_STORAGE_DIR / "storage" / "uploads", ROOT / "frontend"
 DB_PATH = DB_DIR / "lost_found_mvp.db"
-DB_DIR.mkdir(exist_ok=True)
+DB_DIR.mkdir(parents=True,exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 MAX_IMAGE_BYTES = 5 * 1024 * 1024
 MAX_IMAGE_PIXELS = 20_000_000
